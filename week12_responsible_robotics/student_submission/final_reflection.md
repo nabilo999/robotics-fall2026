@@ -1,0 +1,3 @@
+What stood out to me was how one small change in the code made the robot wait for a student, even when the operator told it to move. It made me more interested in how robots make decisions and how those decisions affect people sharing the space.
+
+I’d like to do more work like this because I could change the code, rerun the test, and see what happened. I also liked that we checked why the robot stopped. That helped me catch a mistake I would’ve missed just by watching it.
