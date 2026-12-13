@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "mission": "mission_2",
+  "timestamp": "2026-12-12T19:12:56",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "DQN",
+  "observations": [
+    "cart_position",
+    "cart_velocity",
+    "pole_angular_velocity",
+    "pole_angle"
+  ],
+  "actions": [
+    -10.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + 1.5 x cart position + 1 x cart velocity",
+  "settings": {
+    "episodes": 170,
+    "max_steps": 300,
+    "learning_rate": 0.002,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": false,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 137,
+    "mean_abs_cart_fraction": 0.1855
+  },
+  "explanations": {
+    "reward": "I gave the agent a point for each step it kept the pole up and took points away when the cart moved too fast or drifted from the center. It balanced for 137 steps and stayed about 19% of the half-track away from center on average.",
+    "observation": "I picked cart position and velocity so the agent could tell where the cart was and which way it was moving. Pole angle and angular velocity told it which way the pole was leaning and how fast it was tipping.",
+    "action": "I kept the left push (\u221210) and right push (+10) so the cart could catch the pole on either side. ",
+    "policy_map": "The preferred push showed me which way the agent would move the cart in each situation. The state value showed how much reward it expected to earn from there. In my setup, a high value meant the agent expected to keep balancing with less drifting or speeding up."
+  },
+  "activity_gifs": []
+}

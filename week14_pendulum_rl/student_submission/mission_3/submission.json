@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "mission": "mission_3",
+  "timestamp": "2026-12-12T20:12:21",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "animal_distance",
+    "pole_angle",
+    "pole_angular_velocity"
+  ],
+  "actions": [
+    -10.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + -25 x cart or pole hit animal + -8 x fell",
+  "settings": {
+    "episodes": 120,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": true,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 108,
+    "mean_abs_cart_fraction": 0.3465
+  },
+  "explanations": {
+    "reward": "I gave the agent 1 point for every step it stayed up. It lost 8 points if it fell and 25 if it hit the animal. I wanted it to balance while giving it a reason to avoid the animal.",
+    "observation": "I picked distance to the animal so the agent could tell which side it was on and how close it was. I added pole angle and angular velocity so it could tell which way the pole was leaning and how fast it was tipping.",
+    "action": "I kept two choices: push left (\u221210) or push right (+10). That gave the cart a way to catch the pole in either direction and steer away from the animal.",
+    "policy_map": "The preferred push showed which move the agent learned to pick in each situation. The state value showed how many points it expected to earn from there. A higher value meant it expected a better outcome under my balance and contact rules."
+  },
+  "activity_gifs": []
+}

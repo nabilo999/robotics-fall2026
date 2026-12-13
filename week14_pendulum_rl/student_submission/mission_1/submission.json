@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "mission": "mission_1",
+  "timestamp": "2026-12-12T18:17:45",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "pole_angle",
+    "pole_angular_velocity"
+  ],
+  "actions": [
+    -10.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step",
+  "settings": {
+    "episodes": 120,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": false,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 157,
+    "mean_abs_cart_fraction": 0.278
+  },
+  "explanations": {
+    "reward": "I gave it one point for every step it kept the pole up. That made the goal simple the longer it balanced, the more points it got. It made it to 157 steps.",
+    "observation": "I picked pole angle and angular velocity so the agent could tell two things which way the pole was leaning and whether it was still tipping or starting to come back.",
+    "action": "I gave it two choices, push left (\u221210) or push right (+10). That let it move the cart under the pole to catch it when it leaned either way.",
+    "policy_map": "The push map showed which move the agent learned to use. When the pole leaned about 5\u00b0 to the right and was barely moving, it picked a right push. The value map showed where it expected to earn more points, meaning it expected to keep the pole up longer."
+  },
+  "activity_gifs": []
+}
